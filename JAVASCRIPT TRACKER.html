@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JS Progress Dashboard</title>
+
+<style>
+
+body{
+background-color:lightblue;
+font-family:Arial;
+color:darkblue;
+margin:20px;
+}
+
+form{
+background-color:white;
+border:2px solid blue;
+padding:15px;
+width:320px;
+}
+
+h2{
+color:darkred;
+}
+
+label{
+color:green;
+font-weight:bold;
+}
+
+input{
+width:95%;
+padding:5px;
+margin-top:5px;
+}
+
+input[type="button"]{
+background-color:blue;
+color:white;
+border:none;
+padding:8px;
+cursor:pointer;
+}
+
+p{
+color:red;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>JS Progress Dashboard</h2>
+
+<form>
+
+<label>Name :</label><br>
+<input type="text" id="n"><br><br>
+
+<label>Roll No :</label><br>
+<input type="text" id="r"><br><br>
+
+<label>Topics Completed :</label><br>
+<input type="number" id="t"><br><br>
+
+<label>Practice Hours :</label><br>
+<input type="number" id="p"><br><br>
+
+<label>Confidence Rating (1-10) :</label><br>
+<input type="number" id="m"><br><br>
+
+<input type="button" value="Submit" onclick="f()">
+
+</form>
+
+<p id="x"></p>
+<p id="y"></p>
+
+<script>
+
+function f(){
+
+if(n.value=="" || r.value=="" || t.value=="" || p.value=="" || m.value==""){
+    alert("Fill all fields");
+    return;
+}
+
+// Personalized Condition
+let d = r.value.slice(-1);
+
+if(d%2==0)
+    alert("Even Roll");
+else
+    alert("Odd Roll");
+
+// Progress Category
+if(m.value>=7)
+    x.innerHTML="Advanced";
+else
+    x.innerHTML="Beginner";
+
+// Array + DOM
+let a=["Variables","Functions","DOM"];
+
+y.innerHTML="";
+
+a.forEach(function(i){
+    y.innerHTML += i + "<br>";
+});
+
+}
+
+</script>
+
+</body>
+</html>
